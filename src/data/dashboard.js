@@ -1,0 +1,8 @@
+// A Nexigen dashboard goes in public/nexigen/dashboard/ (its built files) and is kept on the dev branch only, so it can be
+// tested locally; main is meant for the landing page only. Whatever leads to the dashboard checks this, so the same code
+// builds with or without it. There is no dashboard yet, and no Login button: none is shown until its files are added.
+// Read at build time.
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+export const hasDashboard = existsSync(resolve(process.cwd(), 'public/nexigen/dashboard/index.html'));

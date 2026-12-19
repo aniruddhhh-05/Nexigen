@@ -1,0 +1,460 @@
+---
+// Nexigen site's home page (nexigen.tech), opened by "Explore Nexigen" on the main Aripa site.
+// Nexigen's original landing page, word for word (src/data/nexigen.js), in this site's theme: the site's nav and footer,
+// its light sections and dark taupe panels, copper and gold accents (pg-* in pages.css, nx-* in nexigen.css).
+// Nexigen's own nav is replaced by the site's: its section links move to the footer card, and its "Request a demo"
+// links (which opened aripaconnect.com's contact page) land on this page's Contact section, with Nexigen picked there.
+// Nexigen's login page is left out for now; a dashboard, when there is one, is kept on the dev branch (data/dashboard.js).
+// Interactive parts: the role tabs ("What each team gets back") and the questions, each opening its highlights.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/sections/Contact.astro';
+import { nxHero, nxChain, nxAbout, nxWorkflow, nxViews, nxConsole, nxBenefits, nxFaq, nxCta, nxSuite } from '../data/nexigen.js';
+import '../styles/pages.css';
+import '../styles/nexigen.css';
+
+const ext = '<svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-external"/></svg>';
+const pad = (n) => String(n).padStart(2, '0');
+const tb = nxBenefits.tablet;
+// the tablet mock-up's trend line (the same rising line for every role, as on the original)
+const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
+---
+<BaseLayout title="Nexigen · Aripa Connect" description="Nexigen links regulatory actions, drug master files and customs records to the sites that make your product, so a 483 in Chongqing shows up as a named risk on a named SKU.">
+
+<!-- Hero: fills the first screen below the nav (pages.css, .pg-hero-fill); the supply chain card beside the copy, the
+     four stats at its foot -->
+<section class="pg-hero pg-hero-fill" style="--dx:80%;--dy:35%">
+  <div class="mx-auto max-w-container px-6 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="pg-hero-row grid items-center gap-12 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] xl:gap-16">
+      <div>
+        <p class="pg-pill nx-pill"><svg aria-hidden="true"><use href="#logo-nexigen"/></svg>{nxHero.pill}</p>
+        <h1 class="pg-h1 nx-h1 mt-5">{nxHero.h1}</h1>
+        <p class="pg-lead mt-5 max-w-2xl">{nxHero.lead}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#contact" class="pg-btn" data-cf-interest="Nexigen">Request a demo <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#console" class="pg-btn-ghost">{nxHero.console} <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="nx-note mt-4">{nxHero.note}</p>
+        <ul class="nx-trust mt-6">
+          {nxHero.trust.map((t) => <li><svg class="icon h-4 w-4" aria-hidden="true"><use href={`#i-${t.icon}`}/></svg>{t.text}</li>)}
+        </ul>
+      </div>
+      <div class="nx-hero-art">
+        <!-- Supply chain card: one product's qualified chain, five tiers from intermediate to distribution, one site flagged -->
+        <div class="nx-chain" data-no-sx>
+          <div class="nx-ch-head">
+            <p class="nx-ch-title"><span class="nx-live" aria-hidden="true"></span>{nxChain.title}</p>
+            <p class="nx-ch-badges"><span class="nx-ch-badge">{nxChain.badges[0]}</span><span class="nx-ch-badge is-ok">{nxChain.badges[1]}</span></p>
+          </div>
+          <div class="nx-ch-tiers">
+            <p class="nx-ch-tl"><span>{nxChain.tiersLabel}</span><b>{nxChain.tiersCount}</b></p>
+            <ol class="nx-tiers">
+              {nxChain.tiers.map((t) => (
+                <li class="nx-tier">
+                  <p class="nx-tier-h"><span>{t.code}</span><b>{t.name}</b></p>
+                  <ul class="nx-sites">
+                    {t.sites.map((s) => s.alert
+                      ? <li class="nx-site is-alert"><span class="inline-flex min-w-0 items-center gap-1.5"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>{s.name}</span><span class="nx-site-flag"><span class="sr-only">Form </span>{s.alert}</span></li>
+                      : <li class="nx-site"><span>{s.name}</span><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></li>)}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="nx-ch-alert-wrap">
+            <div class="nx-alert">
+              <p class="nx-alert-top">
+                <span class="nx-alert-tag"><svg class="icon" aria-hidden="true"><use href="#i-shield-warning"/></svg>{nxChain.alert.tag}</span>
+                <span class="nx-alert-date">{nxChain.alert.date}</span>
+                <span class="nx-alert-id">{nxChain.alert.id}</span>
+              </p>
+              <p class="nx-alert-text"><b>{nxChain.alert.lead}</b> {nxChain.alert.text}</p>
+              <dl class="nx-alert-metrics">
+                {nxChain.alert.metrics.map((m) => <div><dt>{m.label}</dt><dd class:list={[m.risk && 'is-risk']}>{m.value}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+          <div class="nx-ch-foot">
+            <p class="nx-ch-src"><span>{nxChain.sourcesLabel}</span>{nxChain.sources.map((s) => <span class="nx-ch-s">{s}</span>)}</p>
+            <a href="#contact" class="nx-ch-act" data-cf-interest="Nexigen">{nxChain.action} <svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-caret"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="pg-feats-dark mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {nxHero.stats.map((s) => (
+        <li class="pg-feat nx-stat" data-reveal>
+          <div class="nx-stat-top"><span class="nx-stat-v">{s.value}</span><span class="pg-feat-ic"><svg class="icon h-5 w-5" aria-hidden="true"><use href={`#i-${s.icon}`}/></svg></span></div>
+          <p class="nx-stat-l">{s.label}</p>
+          <p class="nx-stat-s">{s.sub}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- About the platform: why one record, beside the source families it is built from -->
+<section id="about">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="nx-wrap">
+      <div class="max-w-4xl">
+        <p class="pg-pill">{nxAbout.pill}</p>
+        <h2 class="pg-h2 mt-5">{nxAbout.h2}</h2>
+        <p class="pg-lead mt-5">{nxAbout.lead}</p>
+      </div>
+      <div class="mt-12 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          {nxAbout.paras.map((p) => <p class="nx-body">{p}</p>)}
+          <blockquote class="nx-quote mt-7"><p>&ldquo;{nxAbout.quote}&rdquo;</p></blockquote>
+          <ul class="nx-chips mt-7">
+            {nxAbout.chips.map((c) => <li><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-check-circle"/></svg>{c}</li>)}
+          </ul>
+        </div>
+        <div class="pg-card nx-src" data-reveal>
+          <div class="nx-src-head">
+            <div><h3 class="nx-src-h">{nxAbout.sources.title}</h3><p class="nx-src-sub">{nxAbout.sources.sub}</p></div>
+            <span class="nx-badge">{nxAbout.sources.badge}</span>
+          </div>
+          <div class="nx-tbl-scroll" tabindex="0" role="region" aria-label={nxAbout.sources.title}>
+            <table class="nx-tbl">
+              <thead><tr>{nxAbout.sources.columns.map((c, k) => <th scope="col" class:list={[k === 2 && 'is-end']}>{c}</th>)}</tr></thead>
+              <tbody>
+                {nxAbout.sources.rows.map((r) => (
+                  <tr>
+                    <td><span class:list={['nx-cat', `is-${r.tone}`]}>{r.category}</span></td>
+                    <td>{r.use}</td>
+                    <td class="is-end"><span class:list={['nx-fresh', r.daily && 'is-daily']}>{r.refresh}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workflow: molecule in, exposure out, in three steps -->
+<section id="how-it-works">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="nx-wrap">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
+        <div class="max-w-2xl">
+          <p class="pg-pill">{nxWorkflow.pill}</p>
+          <h2 class="pg-h2 mt-5">{nxWorkflow.h2[0]}<span class="pg-accent">{nxWorkflow.h2[1]}</span></h2>
+        </div>
+        <p class="pg-lead max-w-[520px] lg:pb-1 lg:text-right">{nxWorkflow.lead[0]}<br class="hidden sm:inline" /> {nxWorkflow.lead[1]}</p>
+      </div>
+      <ol class="mt-14 grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-8">
+        {nxWorkflow.steps.map((s, i) => (
+          <li class="nx-step" data-reveal>
+            <span class="nx-step-ic"><svg class="icon" aria-hidden="true"><use href={`#i-${s.icon}`}/></svg></span>
+            {i < nxWorkflow.steps.length - 1 && <span class="nx-step-ar" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>}
+            <div class="pg-card nx-step-card">
+              <span class="nx-step-n">{s.n}</span>
+              <h3 class="nx-h3 mt-1">{s.title}</h3>
+              <span class="nx-rule" aria-hidden="true"></span>
+              <p class="nx-p">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Six views over the same chain -->
+<section id="features">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="nx-wrap">
+      <div class="max-w-3xl">
+        <p class="pg-pill">{nxViews.pill}</p>
+        <h2 class="pg-h2 mt-5">{nxViews.h2}</h2>
+        <p class="pg-lead mt-5">{nxViews.lead}</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {nxViews.items.map((v, i) => (
+          <article class="pg-card nx-view" data-reveal>
+            <div class="nx-view-head">
+              <div class="nx-view-id">
+                <span class="nx-sq"><svg class="icon h-[22px] w-[22px]" aria-hidden="true"><use href={`#i-${v.icon}`}/></svg></span>
+                <div class="min-w-0"><span class="nx-n">{pad(i + 1)}</span><h3 class="nx-h3">{v.title}</h3></div>
+              </div>
+              <span class="nx-wm" aria-hidden="true">{pad(i + 1)}</span>
+            </div>
+            <p class="nx-p mt-4">{v.text}</p>
+            <ul class="nx-dots mt-5" aria-label={`Key features of ${v.title}`}>
+              {v.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Decision console (dark panel): the scores taken apart, beside the first step -->
+<section id="console">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="pg-dark nx-wrap p-6 sm:p-10 lg:p-14" data-reveal>
+      <div class="max-w-3xl">
+        <p class="pg-pill pg-pill-dark">{nxConsole.pill}</p>
+        <h2 class="pg-h2 mt-5 !text-white">{nxConsole.h2}</h2>
+        <p class="nx-lead-d mt-5">{nxConsole.lead}</p>
+      </div>
+      <div class="mt-10 grid items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
+        <div class="nx-panel lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="nx-feed-badge">{nxConsole.feed.badge}</span>
+            <span class="nx-ref">{nxConsole.feed.ref}</span>
+          </div>
+          <h3 class="nx-ph mt-5">{nxConsole.feed.title}</h3>
+          <p class="nx-pp mt-2">{nxConsole.feed.text}</p>
+          <ul class="nx-scores mt-5 flex-1">
+            {nxConsole.feed.scores.map((s) => (
+              <li>
+                <p class="nx-score-row"><span>{s.label}</span><b>{s.value} <small>{nxConsole.feed.outOf}</small></b></p>
+                <span class="nx-track" style={`--v:${s.value}%`} aria-hidden="true"><i></i></span>
+              </li>
+            ))}
+          </ul>
+          <div class="nx-alert mt-6">
+            <p class="nx-alert-top">
+              <span class="nx-alert-tag"><svg class="icon" aria-hidden="true"><use href="#i-shield-warning"/></svg>{nxConsole.feed.alert.tag}</span>
+              <span class="nx-alert-date">{nxConsole.feed.alert.date}</span>
+            </p>
+            <p class="nx-alert-text"><b>{nxConsole.feed.alert.lead}</b> {nxConsole.feed.alert.text}</p>
+          </div>
+        </div>
+        <div class="nx-panel lg:col-span-5">
+          <div class="flex-1">
+            <span class="nx-step-badge">{nxConsole.step.n}</span>
+            <h3 class="nx-ph mt-5">{nxConsole.step.title}</h3>
+            <p class="nx-pp mt-3">{nxConsole.step.text}</p>
+            <blockquote class="nx-callout mt-6"><p>&ldquo;{nxConsole.step.quote}&rdquo;</p></blockquote>
+            <ul class="nx-checks mt-6">
+              {nxConsole.step.checks.map((c) => <li><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-check-circle"/></svg>{c}</li>)}
+            </ul>
+          </div>
+          <a href="#contact" class="pg-btn mt-8 w-full" data-cf-interest="Nexigen">{nxConsole.step.action} <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What each team gets back: one tab per role; each shows the takeaway, the tablet mock-up and four points -->
+<section id="benefits">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="nx-wrap">
+      <div class="max-w-3xl">
+        <p class="pg-pill">{nxBenefits.pill}</p>
+        <h2 class="pg-h2 mt-5">{nxBenefits.h2[0]}<span class="pg-accent">{nxBenefits.h2[1]}</span></h2>
+        <p class="pg-lead mt-5">{nxBenefits.lead}</p>
+      </div>
+      <div class="mt-10" data-nx-tabs data-no-sx>
+        <div class="nx-tabs" role="tablist" aria-label="Roles">
+          {nxBenefits.roles.map((r, i) => (
+            <button type="button" class="nx-tab" role="tab" id={`nx-tab-${r.id}`} aria-controls={`nx-role-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}>
+              <svg class="icon h-[18px] w-[18px]" aria-hidden="true"><use href={`#i-${r.icon}`}/></svg>{r.tab}
+            </button>
+          ))}
+        </div>
+        {nxBenefits.roles.map((r, i) => (
+          <div class="nx-role mt-8" role="tabpanel" id={`nx-role-${r.id}`} aria-labelledby={`nx-tab-${r.id}`} tabindex="0" hidden={i !== 0}>
+            <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+              <div>
+                <p class="nx-role-lead">{r.lead}</p>
+                <p class="nx-role-hl mt-2">{r.highlight}</p>
+                <div class="nx-tablet mt-6">
+                  <div class="nx-tb-side" aria-hidden="true">
+                    <div>
+                      <p class="nx-tb-brand"><span>N</span>{tb.brand}</p>
+                      <ul class="nx-tb-nav">
+                        {tb.nav.map((n) => <li class:list={[n.name === r.mock.nav && 'is-on']}><svg class="icon" aria-hidden="true"><use href={`#i-${n.icon}`}/></svg>{n.name}</li>)}
+                      </ul>
+                    </div>
+                    <p class="nx-tb-ver">{tb.version}</p>
+                  </div>
+                  <div class="nx-tb-main">
+                    <p class="nx-tb-title">{tb.title}</p>
+                    <div class="nx-tb-box nx-tb-site">
+                      <div class="nx-tb-id">
+                        <span class="nx-tb-bld"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-buildings"/></svg></span>
+                        <div class="min-w-0"><p class="nx-tb-name">{r.mock.site}</p><p class="nx-tb-place">{r.mock.place}</p></div>
+                      </div>
+                      <div class="shrink-0 text-right"><span class="nx-tb-status">{r.mock.status}</span><p class="nx-tb-last">{tb.lastLabel} {r.mock.last}</p></div>
+                    </div>
+                    <ul class="nx-tb-stats">
+                      {r.mock.stats.map((s) => <li><p><span class:list={['nx-dot', `is-${s.dot}`]} aria-hidden="true"></span>{s.value}</p><span>{s.label}</span></li>)}
+                    </ul>
+                    <div class="nx-tb-box nx-tb-chart">
+                      <p>{r.mock.chart}</p>
+                      <div class="nx-tb-chart-row">
+                        <div class="nx-tb-plot" aria-hidden="true">
+                          <svg viewBox="0 0 160 70" fill="none">
+                            {[10, 35, 60].map((y) => <line x1="0" y1={y} x2="160" y2={y} stroke="#F2ECE4" stroke-width="1" />)}
+                            <path d={'M ' + trend.map(([x, y]) => `${x} ${y}`).join(' L ')} stroke="#A9552F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            {trend.map(([x, y]) => <circle cx={x} cy={y} r="3" fill="#A9552F" stroke="#fff" stroke-width="1.5" />)}
+                          </svg>
+                          <p class="nx-tb-months">{tb.months.map((m) => <span>{m}</span>)}</p>
+                        </div>
+                        <div class="nx-tb-signal">
+                          <p><span aria-hidden="true"><svg class="icon"><use href="#i-caret"/></svg></span>{r.mock.signal}</p>
+                          <p>{r.mock.signalText}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ul class="nx-points">
+                {r.points.map((p) => (
+                  <li>
+                    <span class="nx-pt-ic"><svg class="icon h-5 w-5" aria-hidden="true"><use href={`#i-${p.icon}`}/></svg></span>
+                    <div><h3 class="nx-pt-h">{p.title}</h3><p class="nx-p">{p.text}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Before you ask: six questions; each card opens its highlights -->
+<section id="faq">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="nx-wrap">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div>
+          <p class="pg-pill">{nxFaq.pill}</p>
+          <h2 class="pg-h2 mt-5">{nxFaq.h2[0]}<span class="pg-accent">{nxFaq.h2[1]}</span></h2>
+        </div>
+        <p class="nx-motto"><span>{nxFaq.motto.map((m) => <span>{m}</span>)}</span></p>
+      </div>
+      <div class="mt-12 grid items-start gap-5 md:grid-cols-2 lg:gap-6" data-nx-faq data-no-sx>
+        {nxFaq.items.map((f, i) => (
+          <div class="nx-fq">
+            <div class="nx-fq-row">
+              <span class="nx-fq-ic"><svg class="icon h-[22px] w-[22px]" aria-hidden="true"><use href={`#i-${f.icon}`}/></svg></span>
+              <div class="min-w-0 flex-1">
+                <h3 class="nx-fq-q"><button type="button" class="nx-fq-btn" aria-expanded="false" aria-controls={`nx-fq-${i}`}>{f.q}</button></h3>
+                <p class="nx-fq-a">{f.a}</p>
+              </div>
+              <span class="nx-fq-tg" aria-hidden="true"></span>
+            </div>
+            <div class="nx-fq-p" id={`nx-fq-${i}`} hidden>
+              <p class="pg-label">{nxFaq.detailsLabel}</p>
+              <ul class="nx-dots mt-3">{f.details.map((d) => <li>{d}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Evaluation protocol (dark panel) -->
+<section id="final-cta">
+  <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="pg-dark nx-wrap px-6 py-12 text-center sm:px-12 sm:py-16 lg:py-20" data-reveal>
+      <p class="pg-pill pg-pill-dark">{nxCta.pill}</p>
+      <h2 class="pg-h2 mx-auto mt-5 max-w-4xl !text-white">{nxCta.h2}</h2>
+      <p class="nx-lead-d mx-auto mt-5 max-w-3xl">{nxCta.lead}</p>
+      <div class="mt-9 flex justify-center">
+        <a href="#contact" class="pg-btn" data-cf-interest="Nexigen">Request a demo <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="nx-cta-badges">
+        {nxCta.badges.map((b) => <li><span class="nx-cta-ic"><svg class="icon h-4 w-4" aria-hidden="true"><use href={`#i-${b.icon}`}/></svg></span>{b.text}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Nexigen's own footer: about, navigation, the Aripa products, the enterprise desk -->
+<section id="suite">
+  <div class="mx-auto max-w-container px-6 pb-8 pt-16 lg:px-10 xl:px-14 2xl:px-16">
+    <div class="pg-card nx-wrap nx-suite" data-reveal>
+      <div>
+        <p class="nx-brand"><svg aria-hidden="true"><use href="#logo-nexigen"/></svg>Nexigen</p>
+        <p class="nx-p mt-5">{nxSuite.about}</p>
+        <p class="nx-disc mt-5">{nxSuite.disclaimer}</p>
+        <ul class="nx-suite-badges mt-5">{nxSuite.badges.map((b) => <li><svg class="icon h-4 w-4" aria-hidden="true"><use href={`#i-${b.icon}`}/></svg>{b.text}</li>)}</ul>
+      </div>
+      <nav aria-label="Nexigen sections">
+        <p class="pg-label">Navigation</p>
+        <ul class="nx-suite-links">{nxSuite.nav.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="pg-label">Aripa Products</p>
+        <ul class="nx-suite-links">
+          {nxSuite.apps.map((a) => a.current
+            ? <li><span class="nx-suite-cur" aria-current="page">{a.name}<span class="nx-suite-act">Current</span></span></li>
+            : <li><a href={a.href} target="_blank" rel="noopener">{a.name} <Fragment set:html={ext} /><span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="pg-label">Enterprise &amp; Contact</p>
+        <p class="nx-p mt-4">{nxSuite.desk.text}</p>
+        <a href={`mailto:${nxSuite.desk.email}`} class="nx-mail nocap mt-4"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-mail"/></svg>{nxSuite.desk.email}</a>
+        <p class="nx-desk-row mt-3"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-clock"/></svg>{nxSuite.desk.turnaround}</p>
+        <a href="#contact" class="pg-btn mt-4 w-full" data-cf-interest="Nexigen">{nxSuite.desk.action} <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="nx-desk-row mt-3"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-check-circle"/></svg>{nxSuite.desk.nda}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact: closes every standalone page; here it also takes Nexigen's "Request a demo" -->
+<Contact page />
+
+<script>
+  const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const replay = (el: HTMLElement) => { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); };
+
+  // ----- Role tabs: click or arrow keys (Home / End too) pick a role; its panel replaces the open one -----
+  const tabsRoot = document.querySelector<HTMLElement>('[data-nx-tabs]');
+  if (tabsRoot) {
+    const tabs = [...tabsRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus: boolean) => {
+      if (focus) tab.focus();
+      if (tab.getAttribute('aria-selected') === 'true') return;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+        panel.hidden = !on;
+        if (on && motion()) replay(panel);
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (j < 0) return;
+        e.preventDefault();
+        select(tabs[j], true);
+      });
+    });
+  }
+
+  // ----- Questions: each card opens and closes on its own, showing its highlights -----
+  document.querySelectorAll<HTMLElement>('[data-nx-faq] .nx-fq').forEach((card) => {
+    const btn = card.querySelector<HTMLButtonElement>('.nx-fq-btn')!;
+    const panel = card.querySelector<HTMLElement>('.nx-fq-p')!;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      card.classList.toggle('is-open', open);
+      panel.hidden = !open;
+      if (open && motion()) replay(panel);
+    });
+  });
+</script>
+
+</BaseLayout>
