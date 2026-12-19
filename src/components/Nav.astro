@@ -2,13 +2,13 @@
 // Site header. Two states (scripts/nav-float.js):
 //  - at the top of the page: full-width bar;
 //  - once scrolled: a slightly shorter full-width bar with a shadow.
-// At the top the bar's button is Login; once scrolled it turns into "Request a Demo" (both links are in the markup, CSS
-// shows one by the .is-float state). On phones under 480px the scrolled bar shows the ARP mark instead of the full
-// logo, so the wider button fits. The mobile menu always has both.
-// On the Nexigen site, the logo and every menu link (Products, About Us, Reports, Daily Insights, Careers, Contact, Login)
+// On the main site the bar's button is Login at the top and "Request a Demo" once scrolled. The Nexigen site has no Login
+// for now, so its bar has only "Request a Demo" (.nav-cta-solo, nav.css): always shown on tablets and desktops; on phones
+// under 480px it appears once scrolled, where the ARP mark takes the full logo's place so the button fits. The mobile
+// menu has it too.
+// On the Nexigen site, the logo and every menu link (Products, About Us, Reports, Daily Insights, Careers, Contact)
 // go to the main Aripa site (data/site.js). "Request a Demo" stays here: it lands on this page's Contact form.
 import { ARIPA } from '../data/site.js';
-const LOGIN = `${ARIPA}/login`;
 const DEMO = '/#contact';
 import '../styles/nav.css';
 ---
@@ -28,8 +28,7 @@ import '../styles/nav.css';
 
       <div class="flex items-center justify-end gap-3">
         <div class="nav-cta">
-          <a href={LOGIN} class="nav-login nav-cta-login"><span>Login</span></a>
-          <a href={DEMO} class="nav-login nav-cta-demo nocap"><span>Request a Demo</span></a>
+          <a href={DEMO} class="nav-login nav-cta-demo nav-cta-solo nocap"><span>Request a Demo</span></a>
         </div>
         <button id="menu-btn" type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="icon h-5 w-5" viewBox="0 0 24 24"><path id="menu-icon" d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -44,8 +43,7 @@ import '../styles/nav.css';
         <li><a href={`${ARIPA}/daily-insights`} class="block py-3">Daily Insights</a></li>
         <li><a href={`${ARIPA}/careers`} class="block py-3">Careers</a></li>
         <li><a href={`${ARIPA}/contact`} class="block py-3">Contact</a></li>
-        <li class="grid grid-cols-2 gap-3 pt-3">
-          <a href={LOGIN} class="block rounded-lg border border-white/25 py-3 text-center text-sm font-semibold text-white">Login</a>
+        <li class="pt-3">
           <a href={DEMO} class="nocap block rounded-lg bg-copper-cta py-3 text-center text-sm font-semibold text-white">Request a Demo</a>
         </li>
       </ul>

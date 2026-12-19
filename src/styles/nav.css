@@ -97,6 +97,9 @@ header.site-nav:not(.is-float) .nav-cta-demo,
 header.site-nav.is-float .nav-cta-login { position:absolute; right:0; top:0; bottom:0; height:max-content; margin:auto 0; opacity:0; visibility:hidden; pointer-events:none; }
 header.site-nav:not(.is-float) .nav-cta-demo { transform:translateY(10px); }
 header.site-nav.is-float .nav-cta-login { transform:translateY(-10px); }
+/* Nexigen (no Login for now): "Request a Demo" is the bar's only button, shown at the top too from 480px up; on smaller
+   phones it still waits for the scrolled bar, where the ARP mark leaves it room (Nav.astro) */
+@media (min-width:480px) { header.site-nav:not(.is-float) .nav-cta-solo { position:static; opacity:1; visibility:visible; pointer-events:auto; transform:none; } }
 /* phones under 480px: the full logo plus "Request a Demo" doesn't fit, so the scrolled bar shows the ARP mark */
 .nav-brand { position:relative; display:flex; align-items:center; }
 .nav-mark { display:none; }
