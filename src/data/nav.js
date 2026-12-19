@@ -34,5 +34,5 @@ export const NAV = {
   },
   mobileTitle: 'Navigation',  // heading over the phone menu's links (null: none)
   interest: 'Nexigen',  // the Contact form's interest when "Request a Demo" is used
-  wide: true,  // true: too many links for 1024px, so the menu button stays up to 1280px
+  wide: false,  // true: a row of links too long for 1024px, so the menu button stays up to 1100px
 };
