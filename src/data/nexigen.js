@@ -249,27 +249,3 @@ export const nxCta = {
   ],
 };
 
-// Nexigen's own footer: about, navigation, the Aripa products and the enterprise desk.
-// Product links go where data/platforms.js says: Bio360's and MolecuLens's own sites, the main Aripa site's home for the rest.
-export const nxSuite = {
-  about: 'Nexigen is part of the Aripa intelligence suite. Supply chain and regulatory risk intelligence linking regulatory actions, drug master files, and customs records to the sites that make your product.',
-  disclaimer: 'Nexigen outputs are supply chain and regulatory risk analysis, not legal or compliance advice.',
-  badges: [{ icon: 'shield', text: 'SOC 2 Certified' }, { icon: 'lock', text: 'Zero Patient-Level Data Stored' }],
-  nav: [
-    { name: 'Platform', href: '#about' }, { name: 'Workflow', href: '#how-it-works' }, { name: 'Views', href: '#features' },
-    { name: 'Console', href: '#console' }, { name: 'Benefits', href: '#benefits' }, { name: 'FAQ', href: '#faq' },
-    { name: 'Evaluation', href: '#final-cta' },
-  ],
-  apps: [
-    { name: 'Nexigen', current: true },
-    { name: 'Ask Aurion', ...link('aurion') }, { name: 'Moleculens', ...link('moleculens') }, { name: 'Heorvia', ...link('heorvia') },
-    { name: 'Bio360', ...link('bio360') }, { name: 'Clinovate', ...link('clinovate') },
-  ],
-  desk: {
-    text: 'Direct evaluation desk for sourcing committees and quality assurance leadership.',
-    email: 'info@aripaconnect.com',
-    turnaround: '48-Hour Executive Briefing Delivery',
-    action: 'Request enterprise demo',
-    nda: 'Confidentiality protected under Mutual NDA',
-  },
-};

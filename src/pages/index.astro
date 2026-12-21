@@ -2,17 +2,16 @@
 // Nexigen site's home page (nexigen.tech), opened by "Explore Nexigen" on the main Aripa site.
 // Nexigen's original landing page, word for word (src/data/nexigen.js), in this site's theme: the site's nav and footer,
 // its light sections and dark taupe panels, copper and gold accents (pg-* in pages.css, nx-* in nexigen.css).
-// Nexigen's own nav is replaced by the site's: its section links move to the footer card, and its "Request a demo"
+// Nexigen's own nav is replaced by the site's, which carries its section links (data/nav.js), and its "Request a demo"
 // links (which opened aripaconnect.com's contact page) land on this page's Contact section, with Nexigen picked there.
 // Nexigen's login page is left out for now; a dashboard, when there is one, is kept on the dev branch (data/dashboard.js).
 // Interactive parts: the role tabs ("What each team gets back") and the questions, each opening its highlights.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Contact from '../components/sections/Contact.astro';
-import { nxHero, nxChain, nxAbout, nxWorkflow, nxViews, nxConsole, nxBenefits, nxFaq, nxCta, nxSuite } from '../data/nexigen.js';
+import { nxHero, nxChain, nxAbout, nxWorkflow, nxViews, nxConsole, nxBenefits, nxFaq, nxCta } from '../data/nexigen.js';
 import '../styles/pages.css';
 import '../styles/nexigen.css';
 
-const ext = '<svg class="icon h-3.5 w-3.5" aria-hidden="true"><use href="#i-external"/></svg>';
 const pad = (n) => String(n).padStart(2, '0');
 const tb = nxBenefits.tablet;
 // the tablet mock-up's trend line (the same rising line for every role, as on the original)
@@ -370,40 +369,6 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
       <ul class="nx-cta-badges">
         {nxCta.badges.map((b) => <li><span class="nx-cta-ic"><svg class="icon h-4 w-4" aria-hidden="true"><use href={`#i-${b.icon}`}/></svg></span>{b.text}</li>)}
       </ul>
-    </div>
-  </div>
-</section>
-
-<!-- Nexigen's own footer: about, navigation, the Aripa products, the enterprise desk -->
-<section id="suite">
-  <div class="mx-auto max-w-container px-6 pb-8 pt-16 lg:px-10 xl:px-14 2xl:px-16">
-    <div class="pg-card nx-wrap nx-suite" data-reveal>
-      <div>
-        <p class="nx-brand"><svg aria-hidden="true"><use href="#logo-nexigen"/></svg>Nexigen</p>
-        <p class="nx-p mt-5">{nxSuite.about}</p>
-        <p class="nx-disc mt-5">{nxSuite.disclaimer}</p>
-        <ul class="nx-suite-badges mt-5">{nxSuite.badges.map((b) => <li><svg class="icon h-4 w-4" aria-hidden="true"><use href={`#i-${b.icon}`}/></svg>{b.text}</li>)}</ul>
-      </div>
-      <nav aria-label="Nexigen sections">
-        <p class="pg-label">Navigation</p>
-        <ul class="nx-suite-links">{nxSuite.nav.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
-      </nav>
-      <div>
-        <p class="pg-label">Aripa Products</p>
-        <ul class="nx-suite-links">
-          {nxSuite.apps.map((a) => a.current
-            ? <li><span class="nx-suite-cur" aria-current="page">{a.name}<span class="nx-suite-act">Current</span></span></li>
-            : <li><a href={a.href} target="_blank" rel="noopener">{a.name} <Fragment set:html={ext} /><span class="sr-only"> (opens in a new tab)</span></a></li>)}
-        </ul>
-      </div>
-      <div>
-        <p class="pg-label">Enterprise &amp; Contact</p>
-        <p class="nx-p mt-4">{nxSuite.desk.text}</p>
-        <a href={`mailto:${nxSuite.desk.email}`} class="nx-mail nocap mt-4"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-mail"/></svg>{nxSuite.desk.email}</a>
-        <p class="nx-desk-row mt-3"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-clock"/></svg>{nxSuite.desk.turnaround}</p>
-        <a href="#contact" class="pg-btn mt-4 w-full" data-cf-interest="Nexigen">{nxSuite.desk.action} <svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p class="nx-desk-row mt-3"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#i-check-circle"/></svg>{nxSuite.desk.nda}</p>
-      </div>
     </div>
   </div>
 </section>
