@@ -8,10 +8,12 @@
 // Interactive parts: the role tabs ("What each team gets back") and the questions, each opening its highlights.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Contact from '../components/sections/Contact.astro';
-import SectionRail from '../components/SectionRail.astro';
 import { nxHero, nxChain, nxAbout, nxWorkflow, nxViews, nxConsole, nxBenefits, nxFaq, nxCta } from '../data/nexigen.js';
 import '../styles/pages.css';
 import '../styles/nexigen.css';
+// after the page's styles: imported before them, it moved this page's built CSS (nexigen.css, with the rail's) ahead of
+// the shared pages.css, so pages.css won ties it should lose
+import SectionRail from '../components/SectionRail.astro';
 
 const pad = (n) => String(n).padStart(2, '0');
 const tb = nxBenefits.tablet;
