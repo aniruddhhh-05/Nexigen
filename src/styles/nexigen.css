@@ -5,7 +5,8 @@
    var(--dark-surface). Two status colours stay apart from the brand copper so they keep their meaning: a muted red for
    risk (the Form 483, "Act now") and a green for a cleared site. */
 
-.nx-wrap { max-width:1320px; margin-inline:auto; }
+/* Dec 21: section content runs the full container width, like the nav, the hero and the main site */
+.nx-wrap { max-width:none; margin-inline:auto; }
 .nx-h3 { font-size:19px; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:#1E1C1A; }
 .nx-p { font-size:15px; line-height:1.65; color:#5E5852; }
 .nx-lead-d { font-size:17px; line-height:1.7; color:rgba(255,255,255,.78); }
@@ -300,3 +301,116 @@
 @keyframes nxLive { 0% { box-shadow:0 0 0 0 rgba(240,143,120,.65); } 75%,100% { box-shadow:0 0 0 8px rgba(240,143,120,0); } }
 @keyframes nxIn { from { opacity:.2; transform:translateY(8px); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .nx-step-ic, .nx-step-card, .nx-rule, .nx-view, .nx-fq, .nx-fq-ic, .nx-fq-tg::before, .nx-fq-tg::after { transition:none; } }
+
+/* ===== Dec 21: one section per screen (desktop held landscape), as on the main site's home page =====
+   Each section below the hero is one screen tall (.pg-screen, pages.css) and is laid out here to fit it:
+   Hero       on screens under 960px tall the headline follows the screen height and the copy, the supply chain card
+              and the four stats close up, so the hero fits its first screen.
+   Platform, Views, Console, Benefits   the heading on the left and its line beside it on the right (.nx-head).
+   Platform   the two paragraphs, the quote, the chips and the source families table close up.
+   Workflow   tighter spacing.
+   Views      the six cards in two rows of three, tighter.
+   Console    the dark panel's padding follows the screen height; the scores, the alert and the first step close up,
+              the step's number beside its title.
+   Benefits   tighter spacing around the role tabs and the four points.
+   FAQ, Evaluation   tighter spacing.
+   Gaps follow the screen height, so a 1080p screen keeps the airy spacing and a laptop closes it up. */
+@media (min-width:1024px) and (orientation:landscape) {
+  /* section heads: the pill and heading on the left, the line beside them on the right, level with the heading's foot */
+  section .nx-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,30rem); column-gap:56px; align-items:end; max-width:none; }
+  .nx-head > .pg-pill { grid-column:1; grid-row:1; }
+  .nx-head > h2 { grid-column:1; grid-row:2; }
+  section .nx-head > p:last-child { grid-column:2; grid-row:1 / 3; margin-top:0; padding-bottom:4px; }
+  #console .nx-head { grid-template-columns:minmax(0,1fr) minmax(0,40rem); }
+  #about .nx-head + div { column-gap:clamp(32px, calc(3.6 * var(--vw)), 56px); }
+
+  #about .nx-head + div, #how-it-works ol, #features .nx-head + div, #console .nx-head + div, #faq [data-nx-faq] { margin-top:clamp(20px, calc(4.2 * var(--vh)), 44px); }
+
+  /* platform */
+  .nx-body { font-size:15px; line-height:1.7; }
+  .nx-body + .nx-body { margin-top:12px; }
+  #about .nx-quote, #about .nx-chips { margin-top:clamp(14px, calc(2.6 * var(--vh)), 28px); }
+  .nx-quote { padding:12px 18px; }
+  .nx-quote p { font-size:16px; line-height:1.55; }
+  .nx-chips { gap:8px; }
+  .nx-chips li { padding:7px 13px; font-size:13px; }
+  .nx-src-head { padding:14px 22px; }
+  .nx-tbl th { padding:9px 20px; }
+  .nx-tbl td { padding:clamp(8px, calc(1.4 * var(--vh)), 15px) 20px; font-size:13.5px; line-height:1.5; }
+
+  /* workflow */
+  .nx-step-card { padding:60px 26px 24px; }
+  .nx-rule { margin:12px 0 14px; }
+
+  /* six views */
+  #features .nx-head + div { gap:clamp(14px, calc(2.4 * var(--vh)), 24px) 24px; }
+  .nx-view { padding:clamp(14px, calc(2.6 * var(--vh)), 20px) 22px; }
+  .nx-sq { width:42px; height:42px; border-radius:12px; }
+  .nx-wm { font-size:40px; }
+  .nx-view .nx-p { margin-top:clamp(6px, calc(1.4 * var(--vh)), 10px); font-size:14.5px; line-height:1.6; }
+  .nx-view .nx-dots { margin-top:clamp(8px, calc(1.6 * var(--vh)), 12px); gap:clamp(4px, calc(.8 * var(--vh)), 6px); }
+  .nx-view .nx-dots li { line-height:1.5; }
+
+  /* console */
+  #console .pg-dark { padding:clamp(24px, calc(4.4 * var(--vh)), 56px) clamp(28px, calc(3.4 * var(--vw)), 56px); }
+  .nx-panel { padding:clamp(18px, calc(3 * var(--vh)), 30px) clamp(20px, calc(1.8 * var(--vw)), 30px); }
+  .nx-ph { font-size:20px; }
+  #console .nx-panel > .nx-ph { margin-top:12px; }
+  #console .nx-panel > .nx-pp { margin-top:6px; }
+  #console .nx-scores { margin-top:8px; gap:0; }
+  .nx-scores li { padding:clamp(6px, calc(1.1 * var(--vh)), 12px) 0; }
+  .nx-score-row { margin-bottom:6px; }
+  #console .nx-alert { margin-top:clamp(12px, calc(2 * var(--vh)), 24px); padding:12px 14px; }
+  .nx-step-body { display:grid; grid-template-columns:auto minmax(0,1fr); align-content:start; align-items:center; column-gap:14px; }
+  .nx-step-body > * { grid-column:1 / -1; }
+  .nx-step-body > .nx-step-badge { grid-column:1; width:40px; height:40px; font-size:15px; }
+  .nx-step-body > .nx-ph { grid-column:2; margin-top:0; }
+  .nx-step-body > .nx-pp { margin-top:12px; }
+  .nx-step-body > .nx-callout, .nx-step-body > .nx-checks { margin-top:clamp(12px, calc(2 * var(--vh)), 24px); }
+  .nx-callout { padding:11px 14px; }
+  .nx-checks { gap:7px; }
+  #console .nx-panel > .pg-btn { margin-top:clamp(14px, calc(2.6 * var(--vh)), 32px); }
+
+  /* what each team gets back */
+  #benefits [data-nx-tabs] { margin-top:clamp(18px, calc(3.6 * var(--vh)), 40px); }
+  .nx-tabs { padding-bottom:12px; }
+  #benefits .nx-role { margin-top:clamp(14px, calc(3 * var(--vh)), 32px); }
+  .nx-role-lead, .nx-role-hl { font-size:16px; line-height:1.6; }
+  #benefits .nx-tablet { margin-top:clamp(12px, calc(2.2 * var(--vh)), 24px); min-height:280px; }
+  .nx-points li { padding:clamp(10px, calc(1.8 * var(--vh)), 18px) 12px; }
+
+  /* before you ask */
+  .nx-fq-row { padding:clamp(16px, calc(2.6 * var(--vh)), 24px) 22px; }
+
+  /* evaluation protocol */
+  #final-cta .pg-dark { padding-top:clamp(32px, calc(6.4 * var(--vh)), 80px); padding-bottom:clamp(32px, calc(6.4 * var(--vh)), 80px); }
+  .nx-cta-badges { margin-top:clamp(24px, calc(4.4 * var(--vh)), 44px); padding-top:clamp(18px, calc(3 * var(--vh)), 30px); }
+}
+/* platform, 1440px wide and up: its line starts where the source families table does (narrower, the heading needs the room) */
+@media (min-width:1440px) and (orientation:landscape) {
+  #about .nx-head { grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:clamp(32px, calc(3.6 * var(--vw)), 56px); }
+}
+/* the hero on screens under 960px tall: a smaller headline and closer gaps (taller screens keep the hero as it was) */
+@media (min-width:1024px) and (orientation:landscape) and (max-height:959px) {
+  section.pg-hero.pg-hero-fill { padding-top:clamp(24px, calc(4.4 * var(--vh)), 56px); padding-bottom:calc(20px + var(--hero-lift, 0px)); }
+  .pg-hero-fill .pg-h1.nx-h1 { margin-top:14px; font-size:clamp(34px, min(calc(3.6 * var(--vw)), calc(6.2 * var(--vh))), 54px); }
+  .pg-hero-fill .pg-hero-row .pg-lead { margin-top:14px; }
+  .pg-hero-fill .pg-hero-row .pg-lead + div { margin-top:22px; }
+  .pg-hero-fill .nx-note { margin-top:10px; }
+  .pg-hero-fill .nx-trust { margin-top:14px; padding-top:12px; }
+  .nx-ch-head { padding:11px 18px; }
+  .nx-ch-tiers { padding:10px 18px 12px; }
+  .nx-ch-tl { margin-bottom:8px; }
+  .nx-ch-alert-wrap { padding:10px 18px; }
+  .nx-ch-foot { padding:9px 18px; }
+  .pg-hero-fill .pg-feats-dark { margin-top:clamp(16px, calc(3 * var(--vh)), 40px); }
+  .nx-stat.pg-feat { padding:14px 18px; }
+  .nx-stat-v { font-size:clamp(26px, calc(4 * var(--vh)), 36px); }
+  .nx-stat .pg-feat-ic { width:32px; height:32px; border-radius:10px; }
+  .nx-stat-l { margin-top:8px; font-size:14.5px; }
+}
+/* ...and on the narrower of those laptops (under 1440px wide) the supply chain card's column takes a little more of the row,
+   so its five tiers stay side by side and its foot on one line */
+@media (min-width:1024px) and (max-width:1439.98px) and (orientation:landscape) and (max-height:959px) {
+  .pg-hero-fill .pg-hero-row { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); column-gap:40px; }
+}

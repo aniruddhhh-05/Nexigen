@@ -8,6 +8,7 @@
 // Interactive parts: the role tabs ("What each team gets back") and the questions, each opening its highlights.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Contact from '../components/sections/Contact.astro';
+import SectionRail from '../components/SectionRail.astro';
 import { nxHero, nxChain, nxAbout, nxWorkflow, nxViews, nxConsole, nxBenefits, nxFaq, nxCta } from '../data/nexigen.js';
 import '../styles/pages.css';
 import '../styles/nexigen.css';
@@ -16,12 +17,20 @@ const pad = (n) => String(n).padStart(2, '0');
 const tb = nxBenefits.tablet;
 // the tablet mock-up's trend line (the same rising line for every role, as on the original)
 const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
+// the section rail (desktop): one stop per section, named as in the nav (data/nav.js)
+const rail = [
+  { id: 'overview', label: 'Overview' }, { id: 'about', label: 'Platform' }, { id: 'how-it-works', label: 'Workflow' },
+  { id: 'features', label: 'Views' }, { id: 'console', label: 'Console' }, { id: 'benefits', label: 'Benefits' },
+  { id: 'faq', label: 'FAQ' }, { id: 'final-cta', label: 'Evaluation' }, { id: 'contact', label: 'Contact' },
+];
 ---
 <BaseLayout title="Nexigen · Aripa Connect" description="Nexigen links regulatory actions, drug master files and customs records to the sites that make your product, so a 483 in Chongqing shows up as a named risk on a named SKU.">
 
+<SectionRail slot="rail" stops={rail} />
+
 <!-- Hero: fills the first screen below the nav (pages.css, .pg-hero-fill); the supply chain card beside the copy, the
      four stats at its foot -->
-<section class="pg-hero pg-hero-fill" style="--dx:80%;--dy:35%">
+<section id="overview" class="pg-hero pg-hero-fill" style="--dx:80%;--dy:35%">
   <div class="mx-auto max-w-container px-6 lg:px-10 xl:px-14 2xl:px-16">
     <div class="pg-hero-row grid items-center gap-12 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] xl:gap-16">
       <div>
@@ -92,10 +101,10 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- About the platform: why one record, beside the source families it is built from -->
-<section id="about">
+<section id="about" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="nx-wrap">
-      <div class="max-w-4xl">
+      <div class="nx-head max-w-4xl">
         <p class="pg-pill">{nxAbout.pill}</p>
         <h2 class="pg-h2 mt-5">{nxAbout.h2}</h2>
         <p class="pg-lead mt-5">{nxAbout.lead}</p>
@@ -134,7 +143,7 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- Workflow: molecule in, exposure out, in three steps -->
-<section id="how-it-works">
+<section id="how-it-works" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="nx-wrap">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
@@ -163,10 +172,10 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- Six views over the same chain -->
-<section id="features">
+<section id="features" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="nx-wrap">
-      <div class="max-w-3xl">
+      <div class="nx-head max-w-3xl">
         <p class="pg-pill">{nxViews.pill}</p>
         <h2 class="pg-h2 mt-5">{nxViews.h2}</h2>
         <p class="pg-lead mt-5">{nxViews.lead}</p>
@@ -193,10 +202,10 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- Decision console (dark panel): the scores taken apart, beside the first step -->
-<section id="console">
+<section id="console" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="pg-dark nx-wrap p-6 sm:p-10 lg:p-14" data-reveal>
-      <div class="max-w-3xl">
+      <div class="nx-head max-w-3xl">
         <p class="pg-pill pg-pill-dark">{nxConsole.pill}</p>
         <h2 class="pg-h2 mt-5 !text-white">{nxConsole.h2}</h2>
         <p class="nx-lead-d mt-5">{nxConsole.lead}</p>
@@ -226,7 +235,7 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
           </div>
         </div>
         <div class="nx-panel lg:col-span-5">
-          <div class="flex-1">
+          <div class="nx-step-body flex-1">
             <span class="nx-step-badge">{nxConsole.step.n}</span>
             <h3 class="nx-ph mt-5">{nxConsole.step.title}</h3>
             <p class="nx-pp mt-3">{nxConsole.step.text}</p>
@@ -243,10 +252,10 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- What each team gets back: one tab per role; each shows the takeaway, the tablet mock-up and four points -->
-<section id="benefits">
+<section id="benefits" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="nx-wrap">
-      <div class="max-w-3xl">
+      <div class="nx-head max-w-3xl">
         <p class="pg-pill">{nxBenefits.pill}</p>
         <h2 class="pg-h2 mt-5">{nxBenefits.h2[0]}<span class="pg-accent">{nxBenefits.h2[1]}</span></h2>
         <p class="pg-lead mt-5">{nxBenefits.lead}</p>
@@ -324,7 +333,7 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- Before you ask: six questions; each card opens its highlights -->
-<section id="faq">
+<section id="faq" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="nx-wrap">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
@@ -357,7 +366,7 @@ const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 </section>
 
 <!-- Evaluation protocol (dark panel) -->
-<section id="final-cta">
+<section id="final-cta" class="pg-screen">
   <div class="mx-auto max-w-container px-6 py-16 lg:px-10 xl:px-14 2xl:px-16">
     <div class="pg-dark nx-wrap px-6 py-12 text-center sm:px-12 sm:py-16 lg:py-20" data-reveal>
       <p class="pg-pill pg-pill-dark">{nxCta.pill}</p>
