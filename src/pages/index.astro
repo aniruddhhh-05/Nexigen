@@ -7,6 +7,7 @@
 // Nexigen's login page is left out for now; a dashboard, when there is one, is kept on the dev branch (data/dashboard.js).
 // Interactive parts: the role tabs ("What each team gets back") and the questions, each opening its highlights.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import About from '../components/sections/About.astro';
 import Contact from '../components/sections/Contact.astro';
 import { nxHero, nxChain, nxAbout, nxWorkflow, nxViews, nxConsole, nxBenefits, nxFaq, nxCta } from '../data/nexigen.js';
 import '../styles/pages.css';
@@ -21,7 +22,7 @@ const tb = nxBenefits.tablet;
 const trend = [[10, 58], [40, 52], [70, 45], [100, 45], [130, 30], [155, 12]];
 // the section rail (desktop): one stop per section, named as in the nav (data/nav.js)
 const rail = [
-  { id: 'overview', label: 'Overview' }, { id: 'about', label: 'Platform' }, { id: 'how-it-works', label: 'Workflow' },
+  { id: 'overview', label: 'Overview' }, { id: 'story', label: 'Aripa' }, { id: 'about', label: 'Platform' }, { id: 'how-it-works', label: 'Workflow' },
   { id: 'features', label: 'Views' }, { id: 'console', label: 'Console' }, { id: 'benefits', label: 'Benefits' },
   { id: 'faq', label: 'FAQ' }, { id: 'final-cta', label: 'Evaluation' }, { id: 'contact', label: 'Contact' },
 ];
@@ -101,6 +102,8 @@ const rail = [
     </ul>
   </div>
 </section>
+
+<About />
 
 <!-- About the platform: why one record, beside the source families it is built from -->
 <section id="about" class="pg-screen">
